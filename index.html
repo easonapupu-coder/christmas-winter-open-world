@@ -3,68 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D 載入測試</title>
+  <meta name="theme-color" content="#07182c">
+  <title>Christmas Winter Open World</title>
   <style>
-    body {
+    html, body {
       margin: 0;
-      background: #07182c;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    #status {
-      position: fixed;
-      top: 20px;
-      left: 0;
+      padding: 0;
       width: 100%;
-      z-index: 10;
+      height: 100%;
+      overflow: hidden;
+      background: #07182c;
+    }
+    canvas {
+      display: block;
     }
   </style>
 </head>
 <body>
-  <div id="status">正在測試 Three.js……</div>
-
-  <script type="module">
-    const status = document.getElementById("status");
-
-    try {
-      const THREE = await import(
-        "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      );
-
-      status.textContent = "Three.js 載入成功，正在建立 3D 畫面……";
-
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x173b68);
-
-      const camera = new THREE.PerspectiveCamera(
-        70, innerWidth / innerHeight, 0.1, 100
-      );
-      camera.position.z = 5;
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(innerWidth, innerHeight);
-      document.body.appendChild(renderer.domElement);
-
-      const cube = new THREE.Mesh(
-        new THREE.BoxGeometry(2, 2, 2),
-        new THREE.MeshNormalMaterial()
-      );
-      scene.add(cube);
-
-      function animate() {
-        requestAnimationFrame(animate);
-        cube.rotation.x += 0.01;
-        cube.rotation.y += 0.01;
-        renderer.render(scene, camera);
-      }
-
-      animate();
-      status.textContent = "3D 測試成功！";
-
-    } catch (error) {
-      status.textContent = "載入失敗：" + error.message;
-    }
-  </script>
+  <script type="module" src="./src/main.js?v=801"></script>
 </body>
 </html>
