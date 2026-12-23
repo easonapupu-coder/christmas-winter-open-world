@@ -5,20 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Winter World</title>
 <style>
-body { margin:0; background:#102b4c; color:white; font-family:Arial; }
-#status { position:fixed; top:20px; left:10px; z-index:99; padding:12px; }
+body {
+  margin: 0;
+  background: #102b4c;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+#status {
+  position: fixed;
+  top: 15px;
+  left: 12px;
+  right: 12px;
+  padding: 15px;
+  background: #173b60;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  z-index: 9999;
+}
 </style>
 </head>
 <body>
-<div id="status">正在載入聖誕世界……</div>
-<script>
-window.addEventListener("error", e => {
- document.getElementById("status").textContent = "錯誤：" + e.message;
-});
-window.addEventListener("unhandledrejection", e => {
- document.getElementById("status").textContent = "載入錯誤：" + e.reason;
-});
+<div id="status">正在啟動診斷……</div>
+
+<script type="module">
+const status = document.getElementById("status");
+
+status.textContent = "入口正常，正在載入 3D 遊戲……";
+
+import("./src/main.js?v=736")
+  .then(() => {
+    status.textContent = "3D 程式已成功載入！";
+    setTimeout(() => status.remove(), 3000);
+  })
+  .catch(error => {
+    status.textContent =
+      "真正的載入錯誤：\n" +
+      (error.stack || error.message || String(error));
+  });
 </script>
-<script type="module" src="./src/main.js?v=735"></script>
 </body>
 </html>
