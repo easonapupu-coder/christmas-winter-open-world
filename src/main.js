@@ -1,6 +1,6 @@
 
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-
+import { io } from "https://cdn.socket.io/4.8.1/socket.io.esm.min.js";
 /* CHRISTMAS WINTER OPEN WORLD 4.0 */
 
 const scene = new THREE.Scene();
