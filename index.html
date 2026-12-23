@@ -1,48 +1,70 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas Winter World</title>
-<style>
-body {
-  margin: 0;
-  background: #102b4c;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-#status {
-  position: fixed;
-  top: 15px;
-  left: 12px;
-  right: 12px;
-  padding: 15px;
-  background: #173b60;
-  border-radius: 10px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  z-index: 9999;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 載入測試</title>
+  <style>
+    body {
+      margin: 0;
+      background: #07182c;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    #status {
+      position: fixed;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+    }
+  </style>
 </head>
 <body>
-<div id="status">正在啟動診斷……</div>
+  <div id="status">正在測試 Three.js……</div>
 
-<script type="module">
-const status = document.getElementById("status");
+  <script type="module">
+    const status = document.getElementById("status");
 
-status.textContent = "入口正常，正在載入 3D 遊戲……";
+    try {
+      const THREE = await import(
+        "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      );
 
-import("./src/main.js?v=736")
-  .then(() => {
-    status.textContent = "3D 程式已成功載入！";
-    setTimeout(() => status.remove(), 3000);
-  })
-  .catch(error => {
-    status.textContent =
-      "真正的載入錯誤：\n" +
-      (error.stack || error.message || String(error));
-  });
-</script>
+      status.textContent = "Three.js 載入成功，正在建立 3D 畫面……";
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x173b68);
+
+      const camera = new THREE.PerspectiveCamera(
+        70, innerWidth / innerHeight, 0.1, 100
+      );
+      camera.position.z = 5;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(innerWidth, innerHeight);
+      document.body.appendChild(renderer.domElement);
+
+      const cube = new THREE.Mesh(
+        new THREE.BoxGeometry(2, 2, 2),
+        new THREE.MeshNormalMaterial()
+      );
+      scene.add(cube);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        cube.rotation.x += 0.01;
+        cube.rotation.y += 0.01;
+        renderer.render(scene, camera);
+      }
+
+      animate();
+      status.textContent = "3D 測試成功！";
+
+    } catch (error) {
+      status.textContent = "載入失敗：" + error.message;
+    }
+  </script>
 </body>
 </html>
