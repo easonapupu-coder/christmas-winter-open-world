@@ -1,51 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07182c">
-  <title>Christmas Winter Open World</title>
-  <style>
-    body {
-      margin: 0;
-      background: #07182c;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-    #error {
-      position: fixed;
-      top: 20px;
-      left: 15px;
-      right: 15px;
-      z-index: 9999;
-      padding: 18px;
-      background: #8b1e2d;
-      border-radius: 12px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Winter World</title>
+<style>
+body { margin:0; background:#102b4c; color:white; font-family:Arial; }
+#status { position:fixed; top:20px; left:10px; z-index:99; padding:12px; }
+</style>
 </head>
 <body>
-  <div id="error"></div>
-
-  <script>
-    function showError(message) {
-      const box = document.getElementById("error");
-      box.style.display = "block";
-      box.textContent = "遊戲載入錯誤：\n" + message;
-    }
-
-    window.addEventListener("error", function(e) {
-      showError(e.message || "JavaScript 載入失敗");
-    });
-
-    window.addEventListener("unhandledrejection", function(e) {
-      showError(String(e.reason));
-    });
-  </script>
-
-  <script type="module" src="./src/main.js?v=734"></script>
+<div id="status">正在載入聖誕世界……</div>
+<script>
+window.addEventListener("error", e => {
+ document.getElementById("status").textContent = "錯誤：" + e.message;
+});
+window.addEventListener("unhandledrejection", e => {
+ document.getElementById("status").textContent = "載入錯誤：" + e.reason;
+});
+</script>
+<script type="module" src="./src/main.js?v=735"></script>
 </body>
 </html>
