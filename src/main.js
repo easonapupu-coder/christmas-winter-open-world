@@ -4,6 +4,22 @@ import { io } from "https://cdn.socket.io/4.8.1/socket.io.esm.min.js";
 /* CHRISTMAS WINTER OPEN WORLD 4.0 */
 
 const scene = new THREE.Scene();
+// ===== MULTIPLAYER =====
+const MULTIPLAYER_SERVER = "https://christmas-winter-open-world.onrender.com";
+
+const socket = io(MULTIPLAYER_SERVER, {
+  transports: ["websocket", "polling"]
+});
+
+const remotePlayers = new Map();
+
+socket.on("connect", () => {
+  console.log("多人伺服器已連線", socket.id);
+});
+
+socket.on("connect_error", (error) => {
+  console.error("多人連線失敗", error.message);
+});
 scene.background = new THREE.Color(0x9bc9e8);
 scene.fog = new THREE.FogExp2(0xb8d7eb, 0.0021);
 
